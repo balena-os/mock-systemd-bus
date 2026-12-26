@@ -1,5 +1,5 @@
 # Use debian:testing since we need rust v1.64
-FROM debian:testing-slim AS testing
+FROM debian:testing-slim@sha256:c6d4cef12c1a0f453bf3ef1c52ec1f04011339e201b839d8d81cb9ad400c10e0 AS testing
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -25,7 +25,7 @@ RUN . "$HOME/.cargo/env" && \
 COPY run-tests.sh /
 CMD ["/run-tests.sh"]
 
-FROM debian:bookworm-slim
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     dbus systemd-sysv \
